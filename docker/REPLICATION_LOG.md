@@ -4,23 +4,23 @@ year: 2023
 repo: be2rlab__rvwo
 url: https://github.com/be2rlab/rvwo
 commit: 8d49c36
-paper: RVWO: A Robust Visual-Wheel SLAM System for Mobile Robots in Dynamic Environments
+paper: "RVWO: A Robust Visual-Wheel SLAM System for Mobile Robots in Dynamic Environments"
 languages: C++, Python
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/rgbd_tum_seg_headless.cc, docker/make_masks.py, docker/eval_ate.py
 base_image: ubuntu:20.04
-gpu_required: no
+gpu_required: "no"
 data: downloaded TUM RGB-D fr3/walking_xyz (528 MB tgz); semantic masks generated on CPU with pretrained torchvision DeepLabV3-MobileNetV3 (authors' masks not released)
 demo: RVWO RGB-D semantic mode on TUM fr3/walking_xyz with person masks vs empty masks, ATE RMSE vs ground truth
 run_command: docker build --progress=plain -t osrr/be2rlab__rvwo:demo . && docker run --rm --name osrr_rvwo -v $SCRATCH/data:/data osrr/be2rlab__rvwo:demo
 result: partial
-result_detail: walking_xyz 827 frames, 4 runs: ATE RMSE with semantic prior 0.025-0.148 m (0 lost frames) vs 0.60-0.86 m without (up to 89 lost); wheel-odometry (OpenLORIS) path not run, data registration-gated
+result_detail: "walking_xyz 827 frames, 4 runs: ATE RMSE with semantic prior 0.025-0.148 m (0 lost frames) vs 0.60-0.86 m without (up to 89 lost); wheel-odometry (OpenLORIS) path not run, data registration-gated"
 fixes: Python/OpenGL/Pangolin link flags for a headless example; created hard-coded author folders (/home/wfram/...) and symlinked label_log.txt to /dev/null (fprintf(NULL) segfault in Optimizer::LabelToProb); viewer disabled via headless copy of rgbd_tum_seg.cc; masks generated with pretrained DeepLabV3 in the colour BGR(61,5,150) RVWO expects
 image_size: 4.67 GB
 build_minutes: 11
 work_minutes: 25
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
