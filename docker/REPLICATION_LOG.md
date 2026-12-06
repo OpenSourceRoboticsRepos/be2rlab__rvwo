@@ -87,7 +87,8 @@ PASS criterion: trajectory produced and ATE with semantic prior < 0.5 m.
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/IROS/2023/repos/be2rlab__rvwo
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/be2rlab__rvwo.git
+cd be2rlab__rvwo
 docker build --progress=plain -t osrr/be2rlab__rvwo:demo .
 docker run --rm --name osrr_rvwo -v /data/ecervera/replication_scratch/be2rlab__rvwo/data:/data osrr/be2rlab__rvwo:demo
 # DEMO_FRAMES=60 for a quick test; the sequence is downloaded into /data if absent
